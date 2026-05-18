@@ -1,0 +1,10 @@
+﻿tensorflow-cpu
+numpy
+opencv-python
+pillow
+matplotlib
+scikit-learn
+fastapi
+uvicorn
+jinja2
+python-multipart

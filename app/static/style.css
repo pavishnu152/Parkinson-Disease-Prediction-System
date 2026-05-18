@@ -1,0 +1,242 @@
+﻿:root {
+    --bg-1: #f0f6ff;
+    --bg-2: #eefaf8;
+    --panel: #ffffff;
+    --text: #14263d;
+    --muted: #5e7289;
+    --line: #d2e2f2;
+    --brand: #1e6ae7;
+    --healthy-bg: #e8fff1;
+    --healthy-text: #0e6e42;
+    --parkinson-bg: #ffefef;
+    --parkinson-text: #a61a1a;
+    --shadow: 0 18px 35px rgba(18, 46, 80, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Manrope", sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 20% 20%, #f8fbff, transparent 45%), linear-gradient(155deg, var(--bg-1), var(--bg-2));
+}
+
+.page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.panel {
+    width: 100%;
+    max-width: 980px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+}
+
+.header h1 {
+    margin: 4px 0 10px;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--brand);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.76rem;
+}
+
+.subtitle {
+    margin: 0 0 20px;
+    color: var(--muted);
+}
+
+.upload-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.upload-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fbfdff;
+    padding: 14px;
+}
+
+.upload-card h2 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+}
+
+.upload-card input[type="file"] {
+    display: none;
+}
+
+.dropzone {
+    min-height: 120px;
+    border: 2px dashed #a7c1e6;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    color: var(--muted);
+}
+
+.dropzone strong {
+    color: var(--text);
+}
+
+.dropzone:hover,
+.dropzone:focus,
+.dropzone.drag-active {
+    border-color: var(--brand);
+    background: #f1f7ff;
+    outline: none;
+}
+
+.preview {
+    width: 100%;
+    margin-top: 10px;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.predict-btn {
+    width: 100%;
+    margin-top: 16px;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #1e6ae7, #4a96ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.predict-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.result-board {
+    margin-top: 18px;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.result-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    background: #fcfdff;
+}
+
+.result-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.result-head h3 {
+    margin: 0;
+    font-size: 0.96rem;
+}
+
+.result-card p {
+    margin: 8px 0 0;
+}
+
+.final-card {
+    background: linear-gradient(165deg, #f8fbff, #f3f9ff);
+}
+
+.badge {
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+}
+
+.badge.healthy {
+    background: var(--healthy-bg);
+    color: var(--healthy-text);
+}
+
+.badge.parkinson {
+    background: var(--parkinson-bg);
+    color: var(--parkinson-text);
+}
+
+.error-card {
+    border-color: #efcccc;
+    background: #fff5f5;
+    color: #8c1f1f;
+    grid-column: 1 / -1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 900px) {
+    .result-board {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .panel {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .upload-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 1.55rem;
+    }
+}

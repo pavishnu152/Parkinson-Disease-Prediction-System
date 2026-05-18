@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual-Modality Parkinson Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="page">
+        <section class="panel">
+            <header class="header">
+                <p class="eyebrow">Research Workflow</p>
+                <h1>Parkinson Dual-Modality Detection</h1>
+                <p class="subtitle">Upload both MRI and handwriting images to generate independent predictions and a fused final decision.</p>
+            </header>
+
+            <form id="predict-form" class="upload-form" action="/predict" method="post" enctype="multipart/form-data" novalidate>
+                <div class="upload-grid">
+                    <div class="upload-card">
+                        <h2>Upload MRI Image</h2>
+                        <input id="mri-input" type="file" name="mri_file" accept="image/*" required>
+                        <label for="mri-input" id="mri-dropzone" class="dropzone" tabindex="0">
+                            <strong>Select MRI scan</strong>
+                            <span>Drag/drop or click to browse</span>
+                        </label>
+                        <img id="mri-preview" class="preview hidden" alt="MRI preview">
+                    </div>
+
+                    <div class="upload-card">
+                        <h2>Upload Handwriting Image</h2>
+                        <input id="handwriting-input" type="file" name="handwriting_file" accept="image/*" required>
+                        <label for="handwriting-input" id="handwriting-dropzone" class="dropzone" tabindex="0">
+                            <strong>Select handwriting sample</strong>
+                            <span>Drag/drop or click to browse</span>
+                        </label>
+                        <img id="handwriting-preview" class="preview hidden" alt="Handwriting preview">
+                    </div>
+                </div>
+
+                <button id="predict-btn" type="submit" class="predict-btn">
+                    <span id="btn-text">Run Dual Prediction</span>
+                    <span id="spinner" class="spinner hidden" aria-hidden="true"></span>
+                </button>
+            </form>
+
+            <section id="result-board" class="result-board {% if not result %}hidden{% endif %}">
+                {% if result and result.error %}
+                    <article class="result-card error-card">
+                        <h3>System Error</h3>
+                        <p>{{ result.error }}</p>
+                    </article>
+                {% elif result %}
+                    <article class="result-card">
+                        <div class="result-head">
+                            <h3>MRI Result</h3>
+                            <span class="badge {% if result.mri.prediction == 'Healthy' %}healthy{% else %}parkinson{% endif %}">{{ result.mri.prediction }}</span>
+                        </div>
+                        <p>Prediction: <strong>{{ result.mri.prediction }}</strong></p>
+                        <p>Confidence: <strong>{{ "%.2f"|format(result.mri.confidence) }} %</strong></p>
+                    </article>
+
+                    <article class="result-card">
+                        <div class="result-head">
+                            <h3>Handwriting Result</h3>
+                            <span class="badge {% if result.handwriting.prediction == 'Healthy' %}healthy{% else %}parkinson{% endif %}">{{ result.handwriting.prediction }}</span>
+                        </div>
+                        <p>Prediction: <strong>{{ result.handwriting.prediction }}</strong></p>
+                        <p>Confidence: <strong>{{ "%.2f"|format(result.handwriting.confidence) }} %</strong></p>
+                    </article>
+
+                    <article class="result-card final-card">
+                        <div class="result-head">
+                            <h3>Final Fused Result</h3>
+                            <span class="badge {% if result.fusion.prediction == 'Healthy' %}healthy{% else %}parkinson{% endif %}">{{ result.fusion.prediction }}</span>
+                        </div>
+                        <p>Prediction: <strong>{{ result.fusion.prediction }}</strong></p>
+                        <p>Confidence: <strong>{{ "%.2f"|format(result.fusion.confidence) }} %</strong></p>
+                    </article>
+                {% endif %}
+            </section>
+        </section>
+    </main>
+
+    <script id="server-result" type="application/json">{{ result|tojson }}</script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
